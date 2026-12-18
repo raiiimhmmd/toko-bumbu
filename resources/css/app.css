@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+  --color-latar: #F3F4F1;
+  --color-permukaan: #FFFFFF;
+  --color-tinta: #1F2A25;
+  --color-pandan: #1F6B4F;
+  --color-kunyit: #E2A31B;
+  --color-cabai: #C4352B;
+  --color-garis: #D9DBD4;
+
+  --font-judul: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-struk: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-latar); color: var(--color-tinta); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-judul); letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid var(--color-pandan); outline-offset: 2px; }
+  [x-cloak] { display: none !important; }
+  td, th { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md border border-garis bg-permukaan font-semibold text-tinta cursor-pointer select-none hover:bg-latar disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-pandan border-pandan text-white hover:bg-pandan/90; }
+  .btn-danger { @apply bg-cabai border-cabai text-white hover:bg-cabai/90; }
+  .btn-sm { @apply min-h-9 px-3 text-sm; }
+  .input { @apply block w-full min-h-11 rounded-md border border-garis bg-permukaan px-3 py-2 text-base text-tinta placeholder:text-tinta/40; }
+  .label { @apply block text-sm font-semibold mb-1; }
+  .field-error { @apply text-sm text-cabai mt-1; }
+  .panel { @apply bg-permukaan border border-garis; }
+
+  .tbl { @apply w-full text-left text-sm; }
+  .tbl th { @apply px-3 py-2 font-semibold border-b border-garis bg-latar/60 whitespace-nowrap; }
+  .tbl td { @apply px-3 py-2.5 border-b border-garis align-top; }
+  .tbl .num { @apply text-right; }
+
+  .badge { @apply inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-semibold border; }
+  .badge-ok { @apply border-pandan/40 text-pandan bg-pandan/5; }
+  .badge-warn { @apply border-kunyit bg-kunyit text-tinta; }
+  .badge-bad { @apply border-cabai/50 text-cabai bg-cabai/5; }
+
+  /* Panel struk: ciri khas aplikasi */
+  .struk { background: var(--color-permukaan); font-family: var(--font-struk); font-size: 14px; }
+  .struk-tepi { height: 10px; background: var(--color-permukaan);
+    clip-path: polygon(0 0, 5% 100%, 10% 0, 15% 100%, 20% 0, 25% 100%, 30% 0, 35% 100%, 40% 0, 45% 100%, 50% 0, 55% 100%, 60% 0, 65% 100%, 70% 0, 75% 100%, 80% 0, 85% 100%, 90% 0, 95% 100%, 100% 0); }
+  .struk-garis { border-top: 1px dashed var(--color-tinta); opacity: .35; }
+  .sorot { animation: sorot .35s ease-out; }
+  @keyframes sorot { from { background: var(--color-kunyit); } to { background: transparent; } }
+}
+
+/* Cetak struk / laporan */
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  main { padding: 0 !important; }
+  .cetak-struk { width: var(--lebar-struk, 80mm); margin: 0 auto; border: 0 !important; box-shadow: none !important; }
+  @page { margin: 6mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
