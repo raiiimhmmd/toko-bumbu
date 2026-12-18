@@ -2,6 +2,12 @@
 
 Aplikasi internal untuk mengelola **penjualan, pembelian, stok barang, dan laporan** pada toko bumbu. Dibangun dengan Laravel 13, Blade, Tailwind CSS, Alpine.js dan MySql.
 
+# Kelompok 6
+- **Farid Hasa 202243501809**
+- **Arifin fakih 202343500489**
+- **muhamad ilham 202343500475**
+- **Muhammad Raihan 202343500553**
+
 ## Fitur
 
 - **Login dua peran:** Admin dan Kasir, dengan menu dan hak akses berbeda
