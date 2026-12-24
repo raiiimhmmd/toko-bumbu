@@ -1,7 +1,7 @@
 # Toko Bumbu
 
 Aplikasi internal untuk mengelola **penjualan, pembelian, stok barang, dan laporan** pada toko bumbu. Dibangun dengan Laravel 13, Blade, Tailwind CSS, Alpine.js dan MySql,
-untuk **dokumen_pendukung.zip** terdapat **diagram sistem** dan **file presentasi** serta **figma**(link) : https://www.figma.com/proto/bjKn6KqKjvlkWuOEcDcIIB/Untitled?node-id=0-1&t=quaKwW10xgqHJrIn-1
+untuk **folder 'Diagram'** terdapat **diagram sistem**, **file presentasi**, **test white&blackbox** dan **figma**(link) : https://www.figma.com/proto/bjKn6KqKjvlkWuOEcDcIIB/Untitled?node-id=0-1&t=quaKwW10xgqHJrIn-1
 
 # Kelompok 6
 - **Farid Hasa 202243501809**
